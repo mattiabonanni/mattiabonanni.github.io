@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mattia Bonanni</title>
+<meta name="description" content="Mattia Bonanni, Software Architect. Selected projects.">
+<script>
+  // Apply a saved choice before first paint; with none, the system setting applies.
+  const saved = localStorage.getItem("theme");
+  if (saved) document.documentElement.dataset.theme = saved;
+</script>
+<style>
+  /* light-dark() follows color-scheme: the system setting by default, forced by data-theme */
+  :root {
+    color-scheme: light dark;
+    --bg: light-dark(#fbfaf7, #151412);
+    --fg: light-dark(#1c1b19, #ece9e2);
+    --muted: light-dark(#5f5c55, #a29d93);
+    --rule: light-dark(#d9d5cc, #37342f);
+    --accent: light-dark(#b8382a, #f08470);
+    /* ponytail: system serifs (Charter on Apple, Georgia elsewhere), self-host a webfont if they ever feel off */
+    --serif: Charter, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  footer { margin-top: 3rem; }
+  .theme-item { display: flex; align-items: center; gap: .4rem; color: var(--muted); font-size: .9rem; line-height: 1; }
+  .theme-toggle { position: relative; width: 2.4rem; height: 1.35rem; padding: 0; border: 1px solid var(--muted); border-radius: 1rem; background: transparent; cursor: pointer; }
+  .theme-toggle::after { content: ""; position: absolute; top: 2px; left: 2px; width: calc(1.35rem - 6px); height: calc(1.35rem - 6px); border-radius: 50%; background: var(--fg); transition: transform .2s; }
+  .theme-toggle[aria-checked="true"]::after { transform: translateX(1.05rem); }
+  .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .theme-toggle::after { transition: none; } }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 18px/1.65 var(--serif);
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 40rem; margin: 0 auto; padding: 5rem 1.5rem 4rem; }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  header { display: flex; align-items: center; gap: 1.25rem; }
+  .photo { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+  h1 { font-size: 2.4rem; font-weight: 400; line-height: 1.1; margin: 0; letter-spacing: -0.01em; }
+  .role { font-style: italic; color: var(--muted); margin: .2rem 0 0; }
+  @media (max-width: 30rem) { h1 { font-size: 1.9rem; } .photo { width: 64px; height: 64px; } header { gap: 1rem; } }
+  .links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; font-size: 1rem; }
+
+  .intro { margin: 2.5rem 0 0; }
+  .intro p { margin: 0 0 1rem; }
+
+  h2 { font: 500 .8rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 3.5rem 0 0; padding-bottom: .9rem; border-bottom: 1px solid var(--rule); }
+  .project { padding: 1.5rem 0; border-bottom: 1px solid var(--rule); }
+  .project-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; }
+  h3 { font-size: 1.45rem; font-weight: 400; margin: 0; }
+  .tech { font: .8rem var(--mono); color: var(--muted); }
+  .project p { margin: .4rem 0 .6rem; color: var(--muted); }
+  .project img { display: block; max-width: 100%; height: auto; margin: 1rem 0 .75rem; border-radius: 6px; border: 1px solid var(--rule); }
+  .project-links { display: flex; gap: 1.5rem; font-size: 1rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="photo" src="assets/photo.jpg" width="84" height="84" alt="Photo of Mattia Bonanni">
+    <div>
+      <h1>Mattia Bonanni</h1>
+      <p class="role">Software Architect at REMIRA</p>
+    </div>
+  </header>
+  <ul class="links">
+    <li><a href="https://github.com/mattiabonanni">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/mattia-bonanni-b801bbb2/">LinkedIn</a></li>
+    <li><a href="mailto:bonannimattia@gmail.com">Email</a></li>
+  </ul>
+
+  <main>
+    <div class="intro">
+      <p>At REMIRA, my team and I design a self-service SaaS platform that brings the company’s supply-chain products (forecasting, supplier collaboration, sales &amp; operations planning) into one cloud ecosystem. Most of my work is turning product requirements into architecture that scales and lets those products work together, plus writing and reviewing designs for customer-specific solutions.</p>
+      <p>Outside of that, I build small tools that remove friction from my own day.</p>
+    </div>
+
+    <h2>Projects</h2>
+
+    <article class="project">
+      <div class="project-head">
+        <h3>zed-aspire</h3>
+        <span class="tech">C# · Rust</span>
+      </div>
+      <p>Debug .NET Aspire apps in Zed. One F5 runs the AppHost and debugs every project it starts, with the Aspire dashboard opened and everything stopped cleanly afterwards.</p>
+      <div class="project-links">
+        <a href="https://github.com/mattiabonanni/zed-aspire">Source →</a>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-head">
+        <h3>libemin</h3>
+        <span class="tech">Rust</span>
+      </div>
+      <p>Native desktop app for booking hours into Libemax without going through the website. Builds for macOS and Windows.</p>
+      <img src="assets/libemin.png" width="954" height="853" alt="Libemin window booking a week of hours: date range, work location, morning and afternoon times, and per-day overrides">
+      <div class="project-links">
+        <a href="https://github.com/mattiabonanni/libemin">Source →</a>
+        <a href="https://github.com/mattiabonanni/libemin/releases">Releases →</a>
+      </div>
+    </article>
+  </main>
+  <footer>
+    <div class="theme-item"><span aria-hidden="true">☀︎</span><button class="theme-toggle" type="button" role="switch" aria-label="Dark mode"></button><span aria-hidden="true">☾</span></div>
+  </footer>
+</div>
+<script>
+  const btn = document.querySelector(".theme-toggle");
+  const isDark = () => (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+  const label = () => btn.setAttribute("aria-checked", isDark());
+  btn.addEventListener("click", () => {
+    const next = isDark() ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("theme", next);
+    label();
+  });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", label);
+  label();
+</script>
+</body>
+</html>
